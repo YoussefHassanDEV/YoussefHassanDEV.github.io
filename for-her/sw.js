@@ -1,6 +1,6 @@
 // Offline support: the site's own files are fetched fresh when online (so updates show up)
 // and served from the cache when offline; libraries and fonts from CDNs are cached on first use.
-const CACHE = 'for-her-v5';
+const CACHE = 'for-her-v6';
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/main.js', 'js/config.js', 'js/i18n.js', 'js/phrases.js', 'js/flower.js', 'js/garden.js', 'js/cats.js',

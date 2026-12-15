@@ -1455,14 +1455,17 @@ export function createGarden(renderer, { count, onFind, onHeart, onEvent, lite, 
         sp.mini.rotation.y += dt * (sp.mini.userData.spin || 0.35);
         sp.mini.position.y = 0.72 + Math.sin(time * 1.5 + sp.i) * 0.05;
         sp.ringMat.opacity = sp.visited ? 0.9 : 0.45 + 0.35 * Math.sin(time * 3 + sp.i);
-        if (!paused && Math.hypot(rig.position.x - sp.g.position.x, rig.position.z - sp.g.position.z) < 1.6 && rig.position.y < 1) {
+        // Opens once per visit: she has to step off the stop before it can open again.
+        const inside = Math.hypot(rig.position.x - sp.g.position.x, rig.position.z - sp.g.position.z) < (sp.near ? 2.2 : 1.6) && rig.position.y < 1;
+        if (!inside) sp.near = false;
+        else if (!paused && !meet) {
           if (!sp.near) {
             sp.near = true;
             if (!sp.visited) { sp.visited = true; sp.ringMat.color.copy(ringOn); sfx.chime(); bursts.add(V(sp.g.position.x, 1.2, sp.g.position.z), { n: 40, colors: [new THREE.Color(2.4, 2.0, 1.0), new THREE.Color(2.4, 1.3, 1.7)], speed: 3, up: 2, gravity: 1.5, size: 0.2, life: 1.4, map: dotTex, additive: true }); }
             paused = true; keys.clear(); autoTarget = null; marker.visible = false;
             onStory?.(sp.i);
           }
-        } else sp.near = false;
+        }
       });
       // Hide and seek: find the cats.
       if (hide) {
