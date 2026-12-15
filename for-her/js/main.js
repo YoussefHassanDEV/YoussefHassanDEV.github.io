@@ -400,8 +400,9 @@ let last = performance.now();
 // Adaptive quality: if her phone can't keep up, lower the render resolution a little (and raise it back when it can).
 const maxPR = Math.min(devicePixelRatio, lite ? 1.5 : 2);
 let fpsT = 0, fpsN = 0, prNow = maxPR;
+let adaptOff = false;
 function adapt(dt) {
-  if (document.hidden || dt <= 0) return;
+  if (adaptOff || document.hidden || dt <= 0) return;
   fpsT += dt; fpsN++;
   if (fpsT < 2) return;
   const fps = fpsN / fpsT;
@@ -434,5 +435,5 @@ setTimeout(() => ($('#loading').hidden = true), 800);
 setMode('home');
 
 // Test hook: lets a script step frames and reach the scenes.
-window.__gift = { flower, garden, setMode, frame, renderer };
+window.__gift = { flower, garden, setMode, frame, renderer, showLetter: () => showLetter(), lockPixelRatio: (pr) => { adaptOff = true; renderer.setPixelRatio(pr); resize(); } };
 loadGarden().catch((e) => { window.__gerr = String(e && e.stack || e); console.error('Garden failed to load', e); $('#goGarden').textContent = t('garden') + ' ⚠'; });

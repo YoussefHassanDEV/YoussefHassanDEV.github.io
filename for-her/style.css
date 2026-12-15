@@ -41,6 +41,8 @@ button { font: inherit; cursor: pointer; touch-action: manipulation; }
 .chip { background: #1a0a1499; color: #fff; border: 1px solid #ffffff30; border-radius: 999px; padding: 0 12px; height: 40px; min-width: 44px; font-size: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background .2s, transform .15s; }
 .chip:active { transform: scale(.94); }
 .chip[aria-pressed='true'] { background: var(--rose); border-color: var(--rose); }
+.chip { white-space: nowrap; }
+@media (max-width: 390px) { #bar { gap: 4px; padding-left: 8px; padding-right: 8px; } .langs { gap: 3px; } .chip { padding: 0 9px; font-size: 13px; min-width: 38px; } .chip.icon { width: 36px; } }
 #musicBtn[aria-pressed='true'] { background: #1a0a1499; border-color: #ffffff30; }
 .chip.icon { width: 40px; padding: 0; font-size: 18px; }
 .chip.icon.off { opacity: .45; text-decoration: line-through; }
