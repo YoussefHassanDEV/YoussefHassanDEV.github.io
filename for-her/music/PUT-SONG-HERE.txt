@@ -1,0 +1,1 @@
+Put your song here as song.mp3 (or change the path in js/config.js).

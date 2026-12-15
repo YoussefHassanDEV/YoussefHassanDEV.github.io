@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#13060f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>For Vladislava ♥</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="A small world I made for you: 50,000 &quot;I love you&quot;s and a garden to explore.">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="For you ♥">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- Link preview (WhatsApp, Telegram, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For Vladislava ♥">
+  <meta property="og:description" content="A small world I made for you">
+  <meta property="og:image" content="https://youssefhassandev.github.io/for-her/og.jpg">
+  <meta property="og:url" content="https://youssefhassandev.github.io/for-her/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&family=Nunito:wght@400;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- Start downloading the first screen's code in parallel instead of one file after another -->
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/quarks.core@0.18.0/dist/quarks.core.esm.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three.quarks@0.18.0/dist/three.quarks.esm.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/controls/OrbitControls.js" crossorigin>
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/flower.js">
+  <link rel="modulepreload" href="js/util.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/phrases.js">
+  <link rel="modulepreload" href="js/audio.js">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+        "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+        "three.quarks": "https://cdn.jsdelivr.net/npm/three.quarks@0.18.0/dist/three.quarks.esm.js",
+        "quarks.core": "https://cdn.jsdelivr.net/npm/quarks.core@0.18.0/dist/quarks.core.esm.js",
+        "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs"
+      }
+    }
+  </script>
+</head>
+<body data-mode="home">
+  <canvas id="gl"></canvas>
+  <div id="fade"></div>
+
+  <div id="loading" class="screen">
+    <div class="bloom"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p data-t="loading">Planting 50,000 words…</p>
+  </div>
+
+  <header id="bar">
+    <button id="homeBtn" class="chip" hidden><span aria-hidden="true">‹</span> <span data-t="home">Home</span></button>
+    <div class="langs" role="group" aria-label="Language">
+      <button class="chip" data-lang="en">EN</button>
+      <button class="chip" data-lang="uk">УКР</button>
+      <button class="chip" data-lang="ar">عربي</button>
+    </div>
+    <button id="photoBtn" class="chip icon" hidden aria-label="Photo">📷</button>
+    <button id="musicBtn" class="chip icon" aria-label="Sound" aria-pressed="true">♪</button>
+  </header>
+
+  <section id="home" class="screen" hidden>
+    <h1 id="title"></h1>
+    <p id="sub" data-t="sub"></p>
+    <div class="actions">
+      <button id="goGarden" class="btn primary" data-t="garden"></button>
+      <button id="goFlower" class="btn ghost" data-t="flower"></button>
+    </div>
+    <button id="installBtn" class="linkbtn" hidden data-t="install"></button>
+  </section>
+
+  <section id="gardenHud" hidden>
+    <div class="hudTop">
+      <div id="progress" class="pill"><span id="dots"></span><span id="progressText"></span></div>
+      <div id="heartCount" class="pill small"></div>
+    </div>
+    <p id="hint" class="hint"></p>
+    <div id="gtoast" class="toast" hidden></div>
+    <div id="joyZone" aria-hidden="true"></div>
+    <div id="joy" aria-hidden="true"><div id="knob"></div></div>
+    <button id="jumpBtn" aria-label="Jump">⤒</button>
+    <button id="guideBtn" aria-label="Guide me">🧭</button>
+    <button id="hideBtn" aria-label="Hide and seek">🐾</button>
+  </section>
+
+  <section id="flowerHud" hidden>
+    <p id="caption" class="pill"></p>
+    <p class="hint" data-t="tap"></p>
+    <div id="toast" class="toast" hidden></div>
+  </section>
+
+  <div id="photoUI" hidden>
+    <button id="shutter" aria-label="Take photo"></button>
+    <button id="photoClose" class="chip icon" aria-label="Close">✕</button>
+  </div>
+  <div id="photoPreview" class="modal" hidden>
+    <div class="sheet">
+      <img id="photoImg" alt="">
+      <div class="actions">
+        <button id="photoSave" class="btn primary" data-t="save"></button>
+        <button id="photoDone" class="btn ghost" data-t="close"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="card" class="modal" hidden>
+    <div class="sheet">
+      <div id="cardPhoto" class="polaroid"><img id="cardImg" alt=""></div>
+      <span id="cardNum" class="num"></span>
+      <p id="cardText"></p>
+      <button id="cardNext" class="btn primary" data-t="next"></button>
+    </div>
+  </div>
+
+  <div id="letter" class="modal" hidden>
+    <div class="sheet paper">
+      <h2 data-t="letter"></h2>
+      <div id="letterText"></div>
+      <p class="sign"><span data-t="sign"></span><br><strong id="letterFrom"></strong></p>
+      <div class="actions">
+        <button id="letterFlower" class="btn primary" data-t="flower"></button>
+        <button id="letterAgain" class="btn ghost" data-t="again"></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
